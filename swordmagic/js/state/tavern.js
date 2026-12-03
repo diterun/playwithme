@@ -10,18 +10,18 @@ Object.assign(SMF_S, (() => {
     h.copies -= over; let n = 0; for (let i = 0; i < over; i++) { const m = shardMul(); n += Math.floor(m) + (ST.rng() < m % 1 ? 1 : 0); }
     const st = R.BYID[id].star; S.shards = S.shards || {}; S.shards[st] = (S.shards[st] || 0) + n; return n;
   }
-  let lastShard = 0;
+  let lastShard = 0, lastWine = 0; // lastWine = 방금 도감 술 1병을 받았나(뽑기 결과에 술 +1 표시, 사용자 2026-12-03)
   function gain(id) { // 반환 = 새 영웅인가. 조각으로 바뀌었으면 ST.lastShard() = 그 조각 수
-    const S = ST.S; let isNew = false; lastShard = 0;
+    const S = ST.S; let isNew = false; lastShard = 0; lastWine = 0;
     if (!S.heroes[id]) { S.gotN = (S.gotN || 3) + 1; S.heroes[id] = { lv: 1, exp: 0, grade: 0, copies: 0, got: S.gotN }; isNew = true; } else { S.heroes[id].copies++; lastShard = overflow(id); }
-    if (!S.codex[id]) { S.codex[id] = 1; S.res.wine += 1; }
+    if (!S.codex[id]) { S.codex[id] = 1; S.res.wine += 1; lastWine = 1; }
     return isNew;
   }
   const fixShards = () => { for (const id in ST.S.heroes) overflow(id); }; // 옛 저장: 이미 넘친 카드 정리
   function recruit(n) {
     const S = ST.S; if (S.res.wine < n) return null; S.res.wine -= n;
-    const out = []; for (let i = 0; i < n; i++) { const id = R.pull(ST.rng); out.push({ id, isNew: gain(id), shard: lastShard }); }
+    const out = []; for (let i = 0; i < n; i++) { const id = R.pull(ST.rng); out.push({ id, isNew: gain(id), shard: lastShard, wine: lastWine }); }
     ST.save(); return out;
   }
-  return { gain, recruit, fixShards, lastShard: () => lastShard };
+  return { gain, recruit, fixShards, lastShard: () => lastShard, lastWine: () => lastWine };
 })());

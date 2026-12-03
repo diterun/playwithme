@@ -45,7 +45,7 @@ Object.assign(SMF_S, (() => {
     if (key === "book") { const h = S.heroes[arg]; if (!h || h.lv >= 30 || (cnt > 1 && expLeft(arg) < 1000 * cnt)) return null; s[n] -= cost; ST.addExp(arg, 1000 * cnt); ST.save(); return true; }
     if (key === "pack") { const cap = R.storeCap(S.b.store); s[n] -= cost; for (const [r, a] of [["빵", 100], ["철", 60], ["마나석", 50]]) S.res[r] = Math.max(S.res[r], Math.min(cap, S.res[r] + a)); ST.save(); return true; }
     s[n] -= cost; if (mk) monthly()[mk] = 1;
-    const out = []; for (let i = 0; i < cnt; i++) { const id = roll(); out.push({ id, isNew: ST.gain(id), shard: ST.lastShard() }); } ST.save(); return out;
+    const out = []; for (let i = 0; i < cnt; i++) { const id = roll(); out.push({ id, isNew: ST.gain(id), shard: ST.lastShard(), wine: ST.lastWine() }); } ST.save(); return out;
   }
   return { expLeft, monthKey, exchBought: bought, pickGroups, pickCost, moon, exchBuy };
 })());

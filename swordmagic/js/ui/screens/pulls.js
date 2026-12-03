@@ -12,7 +12,7 @@ Object.assign(SMF_V, (() => {
       <div class="cheers"><img src="img/village/cheers.jpg" alt=""></div>
       <div class="pulls${list.length === 1 ? " one" : ""}">${list.map((p, i) => {
         const h = R.BYID[p.id];
-        return `<div class="pc s${h.star}" data-i="${i}" style="--d:${i * 70}ms"><div class="pin"><div class="pb" style="background-image:url(img/village/card_back_${RACE[h.race]}.jpg)"></div><div class="pf">${p.isNew ? '<span class="new">NEW</span>' : ""}${p.shard ? `<span class="pshard">${V.shardImg(h.star)}+${p.shard}</span>` : ""}${V.card(p.id)}</div></div></div>`;
+        return `<div class="pc s${h.star}" data-i="${i}" style="--d:${i * 70}ms"><div class="pin"><div class="pb" style="background-image:url(img/village/card_back_${RACE[h.race]}.jpg)"></div><div class="pf">${p.isNew ? '<span class="new">NEW</span>' : ""}${p.wine ? `<span class="pshard pwine">${V.resImg("wine")}+1</span>` : ""}${p.shard ? `<span class="pshard">${V.shardImg(h.star)}+${p.shard}</span>` : ""}${V.card(p.id)}</div></div></div>`;
       }).join("")}</div>
       <div class="pbtns"><button class="btn" id="pall">모두 뒤집기</button><button class="btn hide" id="pok">확인</button></div></div>`;
     m.classList.remove("hide");

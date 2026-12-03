@@ -810,3 +810,7 @@ main.hmapv { padding: 0; overflow: hidden; }
 /* 게임 전체: 폰 꾹 누르기 = 그림 저장·글자 고르기 메뉴 안 뜨게(글 넣는 칸은 그대로) */
 body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 input, textarea { -webkit-touch-callout: default; -webkit-user-select: text; user-select: text; }
+
+/* 뽑기 결과: 도감 첫 영웅 = 술 +1(조각 표시와 같은 자리·모양) */
+.pulls .pwine .ri { width: 16px; height: 16px; }
+.pullfx .pc:not(.open) .pwine { animation: none; }
