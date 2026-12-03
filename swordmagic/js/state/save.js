@@ -1,7 +1,7 @@
 // 상태: 처음 상태 · 저장·불러오기 · 시간 생산(담아 두는 한도까지) · 날짜
 "use strict";
 window.SMF_S = (() => {
-  const R = SMF_R, PRESET = new URLSearchParams(location.search).get("save"), KEY = "smf_game_v1" + (PRESET ? "_" + PRESET : ""); // index2.html → ?save=year1
+  const R = SMF_R, PRESET = /^(file:|http:\/\/(localhost|127\.0\.0\.1))/.test(location.href) ? new URLSearchParams(location.search).get("save") : null, KEY = "smf_game_v1" + (PRESET ? "_" + PRESET : ""); // index2.html → ?save=year1 · 시험 계정(?save=)은 내 PC(file:// · localhost)에서만, 공개 주소에선 무시(사용자 2026-12-03)
   const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
   const rng = () => Math.random();
   function fresh() { // 시작 = 수비대 3명 + 술 10병 (시나리오_초안.md)

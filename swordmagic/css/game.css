@@ -790,3 +790,7 @@ main.hmapv { padding: 0; overflow: hidden; }
 #tutor .ttext { color: #f2e6c8; font-size: calc(16px * var(--fs)); line-height: 1.45; word-break: keep-all; }
 #tutor .tnext { position: absolute; right: 12px; bottom: 6px; color: var(--gold); font-style: normal; font-size: 12px; animation: tnext .8s ease-in-out infinite alternate; }
 @keyframes tnext { to { transform: translateY(3px); } }
+
+/* 프롤로그 건너뛰기(대사 상자 오른쪽 위) */
+#tutor .tskip { position: absolute; right: 8px; top: -34px; padding: 5px 12px; border-radius: 14px; border: 1px solid rgba(232,196,104,.6); background: rgba(20,15,10,.85); color: #e8c468; font-size: calc(13px * var(--fs, 1)); cursor: pointer; }
+#tutor .tbox.top .tskip { top: auto; bottom: -34px; }

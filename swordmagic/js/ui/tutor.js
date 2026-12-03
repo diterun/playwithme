@@ -99,10 +99,11 @@ Object.assign(SMF_V, (() => {
   function el() {
     if (root) return root;
     root = document.createElement("div"); root.id = "tutor";
-    root.innerHTML = `<div class="tsh"></div><div class="tsh"></div><div class="tsh"></div><div class="tsh"></div><div class="tring"></div><div class="tcatch"></div><div class="tbox"><span class="tface"></span><div class="tw"><b class="tname"></b><div class="ttext"></div></div><i class="tnext">▼</i></div>`;
+    root.innerHTML = `<div class="tsh"></div><div class="tsh"></div><div class="tsh"></div><div class="tsh"></div><div class="tring"></div><div class="tcatch"></div><div class="tbox"><span class="tface"></span><div class="tw"><b class="tname"></b><div class="ttext"></div></div><i class="tnext">▼</i><button class="tskip">건너뛰기</button></div>`;
     document.body.appendChild(root);
     root.querySelector(".tcatch").onclick = next;
     root.querySelector(".tbox").onclick = (e) => { if (talk) { e.stopPropagation(); next(); } };
+    root.querySelector(".tskip").onclick = (e) => { e.stopPropagation(); if (!talk || !talk.skipTo) return; ST.S.story.intro = 1; talk.i = talk.skipTo - 1; next(); }; // 프롤로그 건너뛰기(사용자 2026-12-03)
     return root;
   }
   const portrait = (name) => {
@@ -130,6 +131,7 @@ Object.assign(SMF_V, (() => {
     box.querySelector(".tname").textContent = line[0] || ""; box.querySelector(".tname").style.display = line[0] ? "" : "none";
     box.querySelector(".ttext").textContent = line[1] || "";
     box.querySelector(".tnext").style.display = mode === "talk" ? "" : "none";
+    box.querySelector(".tskip").style.display = mode === "talk" && talk && talk.skipTo && talk.i < talk.skipTo ? "" : "none"; // 프롤로그 동안만
     box.style.pointerEvents = mode === "free" ? "none" : ""; // free일 때 대사 상자 밑도 눌리게
     box.classList.toggle("top", !!rect && (y0 + y1) / 2 > H * 0.55); // 가리키는 곳이 아래면 대사는 위로
   }
@@ -155,6 +157,7 @@ Object.assign(SMF_V, (() => {
   function start(keys, extra) {
     const list = keys.flatMap((k) => lines(k));
     talk = { list, i: 0, keys, ...extra };
+    if (keys[0] === "intro") talk.skipTo = lines("intro").length; // 프롤로그 = intro 장면(건너뛰면 그다음 장면 첫 줄로)
     if (!list.length) { talk.i = -1; next(); return true; }
     return false;
   }
