@@ -15,6 +15,12 @@ Object.assign(SMF_S, (() => {
     ST.save(); return got;
   }
   const collectAll = () => collect();
+  function canCollect() { // 받을 것이 하나라도 있나(모두 받기 단추 보이기, 사용자 2026-12-03)
+    ST.accrue(); const S = ST.S;
+    if (Math.floor(S.castleHeld) >= 1 || S.brewTaken !== ST.dayKey()) return true;
+    const cap = R.storeCap(S.b.store);
+    return S.prod.some((p) => Math.floor(p.held) >= 1 && S.res[p.type] < cap);
+  }
   function upInfo(key) { const [cur, max] = curMax(key); return { max: cur >= max, cost: R.upCost(key === "castle" ? "castle" : "x", cur + 1), blocked: key !== "castle" && cur + 1 > ST.S.b.castle }; }
   function up(key) {
     const S = ST.S, u = upInfo(key); if (u.max || u.blocked || S.res.gold < u.cost) return false;
@@ -48,5 +54,5 @@ Object.assign(SMF_S, (() => {
     let k = 0; while (L.length < n && k < pool.length) L.push(pool[k++]);
     ST.save(); return k;
   }
-  return { sanctAuto, sanctList, sanctAdd, sanctDel, collect, collectAll, upInfo, up, setProdType, changeCost, changeProd };
+  return { sanctAuto, sanctList, sanctAdd, sanctDel, collect, collectAll, canCollect, upInfo, up, setProdType, changeCost, changeProd };
 })());

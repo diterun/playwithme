@@ -68,7 +68,7 @@ SMF_V.screens.hero = (() => {
     let h = `<div class="row"><div class="chips lgsel grow">${S.legions.map((g, i) => `<button class="chip${i === S.cur ? " on" : ""}" data-lg="${i}"><span class="lgn">${g.name}</span></button>`).join("")}</div><button class="btn sm" id="formation">진형</button></div>`;
     // 명단 줄: 얼굴 · 아래 선 그래프 하나(합계 = 컨디션 + 피로 + 별자리 상생·상극, 명단은 고리로 이어짐 — 빈칸을 사이에 두면 안 이어짐)
     // 명단 = 원형(2026-12-03 사용자): 출정 인원 n칸을 원 위에 같은 간격(위에서 시계 방향, 5명 = 오각형), 가운데 = 고리 그래프
-    h += `<div class="roster ring"><svg class="rgraph" viewBox="0 0 100 100"></svg>`;
+    h += `<div class="roster ring"><svg class="rgraph" viewBox="0 0 100 100"></svg>${L.length > 1 ? `<button class="btn sm zsort" id="zsort">별자리 순서</button>` : ""}`; // 왼쪽 위 구석 = 별자리 순서 맞추기
     for (let i = 0; i < n; i++) {
       const id = L.find((x) => sl[x] === i), a = -Math.PI / 2 + (i / n) * Math.PI * 2, pos = `left:${(50 + RING_R * Math.cos(a)).toFixed(2)}%;top:${(50 + RING_R * Math.sin(a)).toFixed(2)}%`;
       if (!id) { h += `<div class="rm empty" style="${pos}" data-drop="slot" data-i="${i}"><span class="face"></span></div>`; continue; }
@@ -89,6 +89,7 @@ SMF_V.screens.hero = (() => {
       <button class="ibtn tbtn${view.panel === "filter" || nFilter() ? " on" : ""}" data-panel="filter"><img src="${R.ui("button", "filter")}" alt="">${nFilter() ? `<b class="dot">${nFilter()}</b>` : ""}</button>
       <input id="hq" class="grow sq hq" type="search" autocomplete="off" value="${view.q.replace(/"/g, "&quot;")}">
       <span class="cnt">${ids.length}${ids.length !== all ? ` / ${all}` : ""}</span>
+      ${Object.keys(ST.S.heroes).some(ST.canGrade) ? `<button class="btn sm" id="gall">모두 등급업</button>` : ""}
       <button class="ibtn tbtn" id="bag"><img src="${R.bagImg}" alt="" data-tip="가방"></button>
       <button class="ibtn tbtn" id="codex"><img src="${R.ui("button", "codex")}" alt=""></button></div>`;
     if (view.panel === "sort") h += `<div class="hpanel chips">${SORTS.map(([k, n]) => `<button class="chip${view.sort === k ? " on" : ""}" data-sort="${k}">${n}${view.sort === k ? (view.desc ? " ▼" : " ▲") : ""}</button>`).join("")}</div>`;
@@ -218,6 +219,8 @@ SMF_V.screens.hero = (() => {
       const shown = list().length; v.querySelector(".htool .cnt").textContent = shown + (shown !== all ? ` / ${all}` : "");
     };
     v.querySelector("#bag").onclick = () => V.bag();
+    const ga = v.querySelector("#gall"); if (ga) ga.onclick = () => { const k = ST.gradeAll(); if (k) toast(`${k}명 등급업`); render(); };
+    const zs = v.querySelector("#zsort"); if (zs) zs.onclick = () => { ST.zodiacSort(); render(); };
     v.querySelector("#bondbtn").onclick = () => bondPopup();
     const ids = list().filter((id) => S.heroes[id]);
     const open = (id) => { showBack = false; pv = null; const k = ids.indexOf(id); detail(k >= 0 ? ids : [id], Math.max(0, k)); };

@@ -3,6 +3,10 @@
 Object.assign(SMF_S, (() => {
   const R = SMF_R, ST = SMF_S;
   function gradeUp(id) { const h = ST.S.heroes[id]; if (!h || h.grade >= 5 || h.copies < R.GRADE_COPIES(h.grade)) return false; h.copies -= R.GRADE_COPIES(h.grade); h.grade++; ST.save(); return true; }
+  const canGrade = (id) => { const h = ST.S.heroes[id]; return !!h && h.grade < 5 && h.copies >= R.GRADE_COPIES(h.grade); };
+  function gradeAll() { // 모두 등급업(사용자 2026-12-03): 오를 수 있는 만큼 전부. 반환 = 오른 영웅 수
+    let n = 0; for (const id of Object.keys(ST.S.heroes)) { let up = false; while (canGrade(id) && gradeUp(id)) up = true; if (up) n++; } return n;
+  }
   function addExp(id, x) { const h = ST.S.heroes[id]; h.exp += x; let up = 0; while (h.lv < 30 && h.exp >= R.expNeed(h.lv)) { h.exp -= R.expNeed(h.lv); h.lv++; up++; } if (h.lv >= 30) h.exp = 0; return up; }
   const LG = (li) => (li == null ? ST.S.legion : ST.S.legions[li]);
   // 명단 칸(2026-12-03 사용자: 띄엄띄엄 세우기): slot[id] = 원 위 칸 번호(0 ~ 출정 인원−1). 바로 옆 칸끼리만 별자리 이웃. ids는 칸 순서로 정렬해 둠
@@ -29,6 +33,19 @@ Object.assign(SMF_S, (() => {
     else if (L.length < n) { L.push(id); sl[id] = i; } else return false;
     ensurePos(); ensureSlots(); ST.save(); return true;
   }
+  // 별자리 순서 맞추기(사용자 2026-12-03): 지금 명단 그대로, 앞 칸부터 붙여 세우고 상생 합이 가장 크게(교환 탐색 여러 번)
+  function zodiacSort() {
+    const G = ST.S.legion, L = G.ids, k = L.length, n = R.party(ST.S.b.castle); if (k < 2) return false;
+    const Z = window.SMF.T.B, ring = { slots: L.map((_, i) => i), n };
+    const score = (o) => Z.zodiacBonus(o.map((id) => R.BYID[id]), ring).reduce((a, b) => a + b, 0);
+    let best = L.slice(), bs = score(best);
+    for (let r = 0; r < 6; r++) {
+      const o = L.slice().sort(() => Math.random() - 0.5); let s = score(o);
+      for (let it = 0; it < 3000; it++) { const i = (Math.random() * k) | 0, j = (Math.random() * k) | 0; if (i === j) continue; [o[i], o[j]] = [o[j], o[i]]; const t = score(o); if (t >= s) s = t; else [o[i], o[j]] = [o[j], o[i]]; }
+      if (s > bs) { bs = s; best = o.slice(); }
+    }
+    G.slot = {}; best.forEach((id, i) => (G.slot[id] = i)); ensureSlots(); ST.save(); return true;
+  }
   function removeFrom(id) { const G = ST.S.legion, i = G.ids.indexOf(id); if (i < 0) return false; G.ids.splice(i, 1); delete G.pos[id]; if (G.slot) delete G.slot[id]; ST.save(); return true; }
   const legionsOf = (id) => ST.S.legions.map((G, i) => (G.ids.includes(id) ? i : -1)).filter((i) => i >= 0);
   function setBeh(scope, key, field, val) { const G = ST.S.legion, T = scope === "cls" ? G.behCls : G.behHero; T[key] = { ...(T[key] || {}), [field]: val }; ST.save(); }
@@ -48,5 +65,5 @@ Object.assign(SMF_S, (() => {
     const pos = LG().pos, other = Object.keys(pos).find((k) => k !== id && pos[k][0] === x && pos[k][1] === y);
     if (other) pos[other] = pos[id]; pos[id] = [x, y]; ST.save();
   }
-  return { ensureSlots, ringOf, gradeUp, addExp, toggleLegion, placeAt, removeFrom, swapOrder, legionsOf, setBeh, clearBehHero, ensurePos, moveHero };
+  return { ensureSlots, ringOf, canGrade, gradeAll, zodiacSort, gradeUp, addExp, toggleLegion, placeAt, removeFrom, swapOrder, legionsOf, setBeh, clearBehHero, ensurePos, moveHero };
 })());

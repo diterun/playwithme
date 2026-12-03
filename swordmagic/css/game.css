@@ -800,3 +800,9 @@ main.hmapv { padding: 0; overflow: hidden; }
 #tutor .tconfirm p { margin: 0 0 16px; font-size: calc(18px * var(--fs)); color: #f2e6c8; word-break: keep-all; }
 #tutor .tconfirm .qrow { display: flex; gap: 14px; justify-content: center; }
 #tutor .tconfirm .btn { min-width: 84px; height: 42px; font-size: calc(16px * var(--fs)); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; }
+
+/* 명단 원 왼쪽 위 구석: 별자리 순서 맞추기 */
+.roster.ring .zsort { position: absolute; left: 6px; top: 6px; z-index: 2; padding: 4px 9px; }
+#gall { white-space: nowrap; padding: 4px 8px; }
+/* 끌기: 폰에서 꾹 누를 때 브라우저 메뉴·글자 고르기 안 뜨게 */
+.fboard .face, .fboard .cb, #hgrid .card, .roster .rm { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
