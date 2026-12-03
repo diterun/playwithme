@@ -1,4 +1,4 @@
-// 자동 생성: sim/build_web.py (직접 고치지 말 것)
+// 자동 생성: 도구/전투/엔진/build_web.py (직접 고치지 말 것)
 (function () {
 const __mods = {}, __cache = {};
 function __req(n) { n = n.replace(/^\.\//, ''); if (n in __cache) return __cache[n].exports; const m = { exports: {} }; __cache[n] = m; __mods[n](m, m.exports, __req); return m.exports; }
@@ -30,7 +30,7 @@ module.exports = { HEROES, STD, ELEMS };
 };
 __mods['engine2'] = function (module, exports, require) {
 // 소드앤매직판타지 전투 엔진 v2 (시뮬레이션용, node)
-// 규칙: ../전투규칙.md · 스킬: ../스킬.md, ../스킬_고유.md
+// 규칙: ../../../문서/전투규칙.md · 스킬: ../../../문서/스킬.md, ../../../문서/스킬_고유.md
 // 판 8×12. A팀 = 아래(y 6~11, 앞 = 위쪽 y-1), B팀 = 위(y 0~5, 앞 = 아래쪽 y+1).
 "use strict";
 
@@ -408,7 +408,7 @@ module.exports = { SUDDEN, W, H, HALF, CLASS_ADV, BACKLINE, buildUnit, simulate,
 
 };
 __mods['skills_common'] = function (module, exports, require) {
-// 공용 스킬 54개 (../스킬.md). 숫자는 임시.
+// 공용 스킬 54개 (../../../문서/스킬.md). 숫자는 임시.
 // 액티브: { name, n(행동 N번마다), moves(이동 스킬이면 true: 평소 이동 대신), run(u, t, ctx) → false면 못 씀(평소 공격) }
 // 패시브: 훅 묶음 { name, ... } — 엔진이 읽는 훅: dealMul takeMul onHit counter guard lifesteal lastStand saveAlly onKill onTurn onStart afterAttack healMul cdr riderMul unpushable stat(시작 시 능력치 변경)
 "use strict";
@@ -542,7 +542,7 @@ module.exports = { ACTIVE: A, PASSIVE: Pv };
 
 };
 __mods['skills_unique'] = function (module, exports, require) {
-// 유니크 고유 스킬 (../스킬_고유.md). 고유 액티브 78개 + 특수 유니크(✦) 고유 패시브 22개. 숫자는 임시.
+// 유니크 고유 스킬 (../../../문서/스킬_고유.md). 고유 액티브 78개 + 특수 유니크(✦) 고유 패시브 22개. 숫자는 임시.
 // 형식은 skills_common.js 와 같다. 키 = 영웅 id (이름 → id 는 data.js 로 바꿈).
 // 엔진(engine2.js)에 없는 기능은 여기서 처리한다:
 //  - patch(c): ctx.damage / ctx.emit 를 감싸 치명(onCrit)·회피(onEvade)·쓰러짐(flags.onDeath) 알림을 만든다.
@@ -1239,7 +1239,7 @@ module.exports = {"hagen":{},"garon":{"passive":"굳건함"},"tomas":{"active":"
 
 };
 __mods['bonds'] = function (module, exports, require) {
-// 명단 상성(별자리 이웃) + 결속 (../결속.md). 숫자는 결속.md 그대로.
+// 명단 상성(별자리 이웃) + 결속 (../../../문서/결속.md). 숫자는 결속.md 그대로.
 // applyZodiac(units)  : units 배열 순서 = 명단 순서. 이웃 별자리 거리로 공격·방어·마공·마방에 곱함
 // applyBonds(units, only?) : 만족한 결속을 모두 겹쳐 적용. only = 이름 Set(그것만 켬). 반환 = 켜진 결속 이름 목록
 "use strict";
@@ -1492,7 +1492,7 @@ module.exports = { B, HEROES, BYID, makeTeam, PRESETS, commonSkills, attachSkill
 
 };
 __mods['monsters'] = function (module, exports, require) {
-// 몬스터 62종 + 사냥터 100전장(보통·어려움) — ../몬스터.md, ../사냥터_초안.md
+// 몬스터 62종 + 사냥터 100전장(보통·어려움) — ../../../문서/몬스터.md, ../../../문서/사냥터_초안.md
 // 능력치 = 영웅과 같은 기준표(성급×병종) × (1 + 보정%) × 레벨 성장 × 전장 배수(scale, monster_tune.js 가 맞춤)
 // 몬스터는 등급·별자리·결속 없음. 스킬: 보통 몬스터 = 공용 스킬(이름만 몬스터식) 액티브 2레벨 + 패시브 1개, 우두머리 = 전용 스킬.
 "use strict";
@@ -1709,7 +1709,7 @@ module.exports = { TUTORIAL, MONSTERS, BYID, BOSS, CHAPTERS, STAGES, hardOf, mak
 
 };
 __mods['items'] = function (module, exports, require) {
-// 장비 (../장비_초안.md) — 시뮬레이션용
+// 장비 (../../../문서/장비_초안.md) — 시뮬레이션용
 // 장비 = { slot: "weapon"|"armor"|"acc", tier 1~5, q: 0 대장간 · 1 좋음(보통 장) · 2 아주 좋음(어려움 장), line: "phys"|"mag", both(방어구 방어·마방 둘 다), el(무작위 속성), id(고유 효과) }
 "use strict";
 const { combine } = require("./bonds");

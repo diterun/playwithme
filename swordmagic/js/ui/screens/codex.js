@@ -102,7 +102,7 @@ Object.assign(SMF_V, (() => {
   let tab = "hero";
   const cv = { all: false, panel: false, f: { cls: [], el: [], star: [], race: [], fac: [] } };
   const unknownCard = (id) => `<div class="card mini unknown ${V.rare(R.BYID[id])}" style="${V.elv(R.BYID[id])}"><img class="art" src="${R.BASE[id].card}" alt="" loading="lazy"><div class="bot"><div class="stars">${"★".repeat(R.BYID[id].star)}</div></div></div>`;
-  // 별자리 상생표: 12궁 원, 하나를 누르면 나머지와의 상성(이웃 한 명당 %). 숫자 = sim/bonds.js ZODIAC_BY_DIST
+  // 별자리 상생표: 12궁 원, 하나를 누르면 나머지와의 상성(이웃 한 명당 %). 숫자 = 도구/전투/엔진/bonds.js ZODIAC_BY_DIST
   const ZBD = [0, 7, 3, 2, -3, -5, -10];
   let zsel = 0;
   function zodWheel() {

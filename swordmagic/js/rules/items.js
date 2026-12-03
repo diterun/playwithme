@@ -59,7 +59,7 @@ Object.assign(SMF_R, (() => {
     ring: '<circle cx="32" cy="36" r="12" fill="none" stroke="#e8c060" stroke-width="5"/><path d="M26 20 L32 12 L38 20 L32 26 Z" fill="#ff6a8a" stroke="#fff" stroke-width="1.5"/>',
   };
   const artKey = (it) => (it.slot === "acc" ? "ring" : it.slot === "weapon" ? (it.line === "mag" ? "staff" : "sword") : it.line === "mag" && !it.both ? "robe" : "armor");
-  // 제트 그림(아이콘/zimage_finish.py → img/ui/item/<키>.png): 대장간 = smith_<검·지팡이·갑옷·로브> 4장, 사냥터 = 고유 id마다 1장(줄기·보통/어려움 같은 그림)
+  // 제트 그림(도구/그림/제트/zimage_finish.py → img/ui/item/<키>.png): 대장간 = smith_<검·지팡이·갑옷·로브> 4장, 사냥터 = 고유 id마다 1장(줄기·보통/어려움 같은 그림)
   //   테두리 색 = 단계(영웅 성급 색과 같음: 1 흰 · 2 초록 · 3 파랑 · 4 보라 · 5 금). 그림이 없으면 옛 코드 그림
   const TIERCOL = ["", "#e8e8e8", "#5fe07a", "#4aa8ff", "#c070ff", "#ffd040"];
   const PAINT = new Set(window.SMF_PAINTED || []);
