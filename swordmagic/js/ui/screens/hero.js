@@ -110,17 +110,17 @@ SMF_V.screens.hero = (() => {
       ${on.map((n) => row(n, who(n))).join("") || '<div class="sub">-</div>'}
       ${Object.keys(near).length ? `<h3>1명 더</h3>${Object.entries(near).map(([n, ids]) => row(n, ids, true)).join("")}` : ""}`, (box) => (box.querySelector("#bclose").onclick = close));
   }
-  // ---------- 자동 배치 창: 속성 6개 중 하나 → [배치] ----------
+  // ---------- 자동 배치 창: 속성 6개 중 여러 개 → [배치] ----------
   function autoWin() {
-    let pick = null;
+    const pick = new Set();
     const EL = Object.keys(R.EL_KEY);
     modal(`<div class="row"><b class="grow">자동 배치</b><button class="ibtn" id="aclose"><img src="${R.ui("button", "close")}" alt="" style="width:30px;height:30px"></button></div>
       <div class="aels">${EL.map((e) => `<button class="chip ael" data-el="${e}"><img src="${R.ui("element", R.EL_KEY[e])}" alt="">${e}</button>`).join("")}</div>
       <div class="row" style="justify-content:center;margin-top:12px"><button class="btn big" id="ago" disabled>배치</button></div>`, (box) => {
       box.querySelector("#aclose").onclick = close;
       const go = box.querySelector("#ago");
-      box.querySelectorAll(".ael").forEach((b) => (b.onclick = () => { pick = b.dataset.el; box.querySelectorAll(".ael").forEach((x) => x.classList.toggle("on", x === b)); go.disabled = false; }));
-      go.onclick = () => { if (!pick) return; ST.autoLegion(pick); close(); render(); };
+      box.querySelectorAll(".ael").forEach((b) => (b.onclick = () => { const e = b.dataset.el; pick.has(e) ? pick.delete(e) : pick.add(e); b.classList.toggle("on", pick.has(e)); go.disabled = !pick.size; }));
+      go.onclick = () => { if (!pick.size) return; ST.autoLegion([...pick]); close(); render(); };
     });
   }
   // ---------- 자세히 보기 ----------

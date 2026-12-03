@@ -48,12 +48,13 @@ Object.assign(SMF_S, (() => {
   }
   // 자동 배치(사용자 2026-12-03): 고른 속성 영웅 위주로 지금 군단을 새로 짬
   //   고른 속성 영웅을 먼저(모자라면 다른 영웅), 그 안에서는 결속·장비 포함 전투력이 가장 커지게 한 명씩 → 진형 자리 = 병종대로, 별자리 순서 맞춤
-  function autoLegion(el) {
+  function autoLegion(els) { // els = 고른 속성 목록(여러 개 가능, 영웅 속성 중 하나라도 들면 그 속성 영웅)
+    els = [].concat(els);
     const S = ST.S, G = S.legion, n = R.party(S.b.castle), B = window.SMF_B, all = Object.keys(S.heroes);
     const pw = (ids) => B.powerOf(B.teamUnits({ ...G, ids, pos: {}, slot: null }).A);
     const solo = {}; for (const id of all) solo[id] = pw([id]);
-    const has = (id) => R.BYID[id].el.includes(el), bySolo = (a, b) => solo[b] - solo[a];
-    const pool = [...all.filter(has).sort(bySolo).slice(0, 36), ...all.filter((id) => !has(id)).sort(bySolo).slice(0, 24)];
+    const has = (id) => R.BYID[id].el.some((e) => els.includes(e)), bySolo = (a, b) => solo[b] - solo[a];
+    const pool = [...all.filter(has).sort(bySolo).slice(0, 36 + 12 * (els.length - 1)),...all.filter((id) => !has(id)).sort(bySolo).slice(0, 24)];
     // 병종 상한(전투력 식이 방어를 크게 쳐서 방어만 차는 것 막기): 12명 기준 방어 4 · 치유 2 · 나머지 각 4. 못 채우면 상한을 풀어 채움
     const CAP = { 방어: 0.3, 치유: 0.17, 공격: 0.34, 돌격: 0.34, 원거리: 0.34, 마법: 0.34 }, cap = (c) => Math.max(1, Math.round(n * CAP[c]));
     const team = [], cnt = {};
