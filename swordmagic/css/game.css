@@ -794,3 +794,9 @@ main.hmapv { padding: 0; overflow: hidden; }
 /* 프롤로그 건너뛰기(대사 상자 오른쪽 위) */
 #tutor .tskip { position: absolute; right: 8px; top: -34px; padding: 5px 12px; border-radius: 14px; border: 1px solid rgba(232,196,104,.6); background: rgba(20,15,10,.85); color: #e8c468; font-size: calc(13px * var(--fs, 1)); cursor: pointer; }
 #tutor .tbox.top .tskip { top: auto; bottom: -34px; }
+#tutor .tskip { pointer-events: auto; } /* free(대사 상자 밑이 눌리는 단계)에서도 눌리게 */
+#tutor .tconfirm { position: fixed; inset: 0; z-index: 5; pointer-events: auto; background: rgba(0, 0, 0, .6); display: flex; align-items: center; justify-content: center; }
+#tutor .tconfirm .qbox { background: #2a2016; border: 1px solid var(--gold); border-radius: 12px; padding: 20px 26px; text-align: center; margin: 0 16px; }
+#tutor .tconfirm p { margin: 0 0 16px; font-size: calc(18px * var(--fs)); color: #f2e6c8; word-break: keep-all; }
+#tutor .tconfirm .qrow { display: flex; gap: 14px; justify-content: center; }
+#tutor .tconfirm .btn { min-width: 84px; height: 42px; font-size: calc(16px * var(--fs)); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; }
