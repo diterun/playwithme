@@ -50,7 +50,9 @@ window.SMF_V = (() => {
   document.addEventListener("touchmove", () => clearTimeout(lp), { passive: true });
   document.addEventListener("touchend", () => { clearTimeout(lp); if (lpShown) setTimeout(hideTip, 1200); }, { passive: true });
   document.addEventListener("click", (e) => { if (lpShown) { e.stopPropagation(); e.preventDefault(); lpShown = false; } }, true);
-  document.addEventListener("contextmenu", (e) => { if (nameOf(e.target)) e.preventDefault(); });
+  document.addEventListener("touchcancel", () => { clearTimeout(lp); lpShown = false; hideTip(); }, { passive: true }); // 폰이 꾹 누르기를 가로채면 말풍선이 남던 것(2026-12-03)
+  document.addEventListener("scroll", hideTip, true);
+  document.addEventListener("contextmenu", (e) => { if (!e.target.closest || !e.target.closest("input, textarea")) e.preventDefault(); }); // 게임 전체: 꾹 누르기 브라우저 메뉴 안 뜨게
   // 화면들이 여기에 붙음: screens[이름] = { html(), bind(view) }
   const setBigText = (on) => { document.documentElement.classList.toggle("bigtext", !!on); localStorage.setItem("smf_bigtext", on ? "1" : "0"); };
   return { setBigText, $, fmt, resImg, costHtml, toast, modal, close, bar, story, board, raceTag, tipAttr, screens: {}, tab: "domain", hunt: { ch: 0, hard: false } };

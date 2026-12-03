@@ -806,3 +806,7 @@ main.hmapv { padding: 0; overflow: hidden; }
 #gall { white-space: nowrap; padding: 4px 8px; }
 /* 끌기: 폰에서 꾹 누를 때 브라우저 메뉴·글자 고르기 안 뜨게 */
 .fboard .face, .fboard .cb, #hgrid .card, .roster .rm { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+/* 게임 전체: 폰 꾹 누르기 = 그림 저장·글자 고르기 메뉴 안 뜨게(글 넣는 칸은 그대로) */
+body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+input, textarea { -webkit-touch-callout: default; -webkit-user-select: text; user-select: text; }
