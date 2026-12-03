@@ -8,8 +8,10 @@ Object.assign(SMF_V, (() => {
   let installEv = null;
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEv = e; });
   window.addEventListener("appinstalled", () => { installEv = null; });
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
-  const standalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  // 안드로이드 앱(APK, smf_app) 안이면 window.SMFApp이 있음: 서비스워커 안 씀 · 설치됨 · 저장 파일은 앱이 다운로드 폴더에 씀
+  const APP = window.SMFApp;
+  if (!APP && "serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+  const standalone = () => !!APP || window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("#setbtn")) settings(); });
 
   function settings() {
@@ -26,6 +28,7 @@ Object.assign(SMF_V, (() => {
       box.querySelector("#install").onclick = async () => { if (!installEv) return; installEv.prompt(); await installEv.userChoice.catch(() => {}); installEv = null; settings(); };
       box.querySelector("#exp").onclick = () => {
         const d = new Date(), name = `소드앤매직_저장_${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}.json`;
+        if (APP) { APP.saveFile(name, ST.exportSave()); return; }
         const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ST.exportSave()], { type: "application/json" })); a.download = name;
         document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
       };
