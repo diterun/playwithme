@@ -68,7 +68,7 @@ SMF_V.screens.hero = (() => {
     let h = `<div class="row"><div class="chips lgsel grow">${S.legions.map((g, i) => `<button class="chip${i === S.cur ? " on" : ""}" data-lg="${i}"><span class="lgn">${g.name}</span></button>`).join("")}</div><button class="btn sm" id="formation">진형</button></div>`;
     // 명단 줄: 얼굴 · 아래 선 그래프 하나(합계 = 컨디션 + 피로 + 별자리 상생·상극, 명단은 고리로 이어짐 — 빈칸을 사이에 두면 안 이어짐)
     // 명단 = 원형(2026-12-03 사용자): 출정 인원 n칸을 원 위에 같은 간격(위에서 시계 방향, 5명 = 오각형), 가운데 = 고리 그래프
-    h += `<div class="roster ring"><svg class="rgraph" viewBox="0 0 100 100"></svg>${L.length > 1 ? `<button class="btn sm zsort" id="zsort">별자리 순서</button>` : ""}`; // 왼쪽 위 구석 = 별자리 순서 맞추기
+    h += `<div class="roster ring"><svg class="rgraph" viewBox="0 0 100 100"></svg>${L.length > 1 ? `<button class="btn sm zsort" id="zsort">별자리 순서</button>` : ""}<button class="btn sm autob" id="autob">자동 배치</button>`; // 오른쪽 위 구석 = 자동 배치 // 왼쪽 위 구석 = 별자리 순서 맞추기
     for (let i = 0; i < n; i++) {
       const id = L.find((x) => sl[x] === i), a = -Math.PI / 2 + (i / n) * Math.PI * 2, pos = `left:${(50 + RING_R * Math.cos(a)).toFixed(2)}%;top:${(50 + RING_R * Math.sin(a)).toFixed(2)}%`;
       if (!id) { h += `<div class="rm empty" style="${pos}" data-drop="slot" data-i="${i}"><span class="face"></span></div>`; continue; }
@@ -109,6 +109,19 @@ SMF_V.screens.hero = (() => {
     modal(`<div class="row"><b class="grow">${G.name} 결속 +${on.length}</b><button class="ibtn" id="bclose"><img src="${R.ui("button", "close")}" alt="" style="width:30px;height:30px"></button></div>
       ${on.map((n) => row(n, who(n))).join("") || '<div class="sub">-</div>'}
       ${Object.keys(near).length ? `<h3>1명 더</h3>${Object.entries(near).map(([n, ids]) => row(n, ids, true)).join("")}` : ""}`, (box) => (box.querySelector("#bclose").onclick = close));
+  }
+  // ---------- 자동 배치 창: 속성 6개 중 하나 → [배치] ----------
+  function autoWin() {
+    let pick = null;
+    const EL = Object.keys(R.EL_KEY);
+    modal(`<div class="row"><b class="grow">자동 배치</b><button class="ibtn" id="aclose"><img src="${R.ui("button", "close")}" alt="" style="width:30px;height:30px"></button></div>
+      <div class="aels">${EL.map((e) => `<button class="chip ael" data-el="${e}"><img src="${R.ui("element", R.EL_KEY[e])}" alt="">${e}</button>`).join("")}</div>
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn big" id="ago" disabled>배치</button></div>`, (box) => {
+      box.querySelector("#aclose").onclick = close;
+      const go = box.querySelector("#ago");
+      box.querySelectorAll(".ael").forEach((b) => (b.onclick = () => { pick = b.dataset.el; box.querySelectorAll(".ael").forEach((x) => x.classList.toggle("on", x === b)); go.disabled = false; }));
+      go.onclick = () => { if (!pick) return; ST.autoLegion(pick); close(); render(); };
+    });
   }
   // ---------- 자세히 보기 ----------
   //   앞면/뒷면(어디를 눌러도 뒤집힘) · 처음 ↔ 끝 넘기기 · opt.preview(도감에서만) = 레벨 1~30 · 등급 0~5 미리 보기(실제 값은 안 바뀜)
@@ -220,6 +233,7 @@ SMF_V.screens.hero = (() => {
     };
     v.querySelector("#bag").onclick = () => V.bag();
     const ga = v.querySelector("#gall"); if (ga) ga.onclick = () => { const k = ST.gradeAll(); if (k) toast(`${k}명 등급업`); render(); };
+    v.querySelector("#autob").onclick = () => autoWin();
     const zs = v.querySelector("#zsort"); if (zs) zs.onclick = () => { ST.zodiacSort(); render(); };
     v.querySelector("#bondbtn").onclick = () => bondPopup();
     const ids = list().filter((id) => S.heroes[id]);

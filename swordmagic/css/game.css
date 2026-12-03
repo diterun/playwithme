@@ -814,3 +814,9 @@ input, textarea { -webkit-touch-callout: default; -webkit-user-select: text; use
 /* 뽑기 결과: 도감 첫 영웅 = 술 +1(조각 표시와 같은 자리·모양) */
 .pulls .pwine .ri { width: 16px; height: 16px; }
 .pullfx .pc:not(.open) .pwine { animation: none; }
+
+/* 명단 원 오른쪽 위 구석: 자동 배치 · 창 = 속성 6개(3 × 2) */
+.roster.ring .autob { position: absolute; right: 6px; top: 6px; z-index: 2; padding: 4px 9px; }
+.aels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.aels .ael { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; font-size: calc(15px * var(--fs)); }
+.aels .ael img { width: 26px; height: 26px; }

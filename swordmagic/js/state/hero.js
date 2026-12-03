@@ -46,6 +46,29 @@ Object.assign(SMF_S, (() => {
     }
     G.slot = {}; best.forEach((id, i) => (G.slot[id] = i)); ensureSlots(); ST.save(); return true;
   }
+  // 자동 배치(사용자 2026-12-03): 고른 속성 영웅 위주로 지금 군단을 새로 짬
+  //   고른 속성 영웅을 먼저(모자라면 다른 영웅), 그 안에서는 결속·장비 포함 전투력이 가장 커지게 한 명씩 → 진형 자리 = 병종대로, 별자리 순서 맞춤
+  function autoLegion(el) {
+    const S = ST.S, G = S.legion, n = R.party(S.b.castle), B = window.SMF_B, all = Object.keys(S.heroes);
+    const pw = (ids) => B.powerOf(B.teamUnits({ ...G, ids, pos: {}, slot: null }).A);
+    const solo = {}; for (const id of all) solo[id] = pw([id]);
+    const has = (id) => R.BYID[id].el.includes(el), bySolo = (a, b) => solo[b] - solo[a];
+    const pool = [...all.filter(has).sort(bySolo).slice(0, 36), ...all.filter((id) => !has(id)).sort(bySolo).slice(0, 24)];
+    // 병종 상한(전투력 식이 방어를 크게 쳐서 방어만 차는 것 막기): 12명 기준 방어 4 · 치유 2 · 나머지 각 4. 못 채우면 상한을 풀어 채움
+    const CAP = { 방어: 0.3, 치유: 0.17, 공격: 0.34, 돌격: 0.34, 원거리: 0.34, 마법: 0.34 }, cap = (c) => Math.max(1, Math.round(n * CAP[c]));
+    const team = [], cnt = {};
+    for (let loose = 0; loose < 2 && team.length < Math.min(n, all.length); loose++) {
+      while (team.length < Math.min(n, all.length)) {
+        const ne = team.filter(has).length; let best = null, bs = -Infinity;
+        for (const id of loose ? all : pool) {
+          if (team.includes(id)) continue; const c = R.BYID[id].cls; if (!loose && (cnt[c] || 0) >= cap(c)) continue;
+          const s = (ne + (has(id) ? 1 : 0)) * 1e7 + pw([...team, id]); if (s > bs) { bs = s; best = id; }
+        }
+        if (!best) break; team.push(best); cnt[R.BYID[best].cls] = (cnt[R.BYID[best].cls] || 0) + 1;
+      }
+    }
+    G.ids = team; G.pos = {}; G.slot = {}; ensurePos(); ensureSlots(); zodiacSort(); ST.save(); return team.length;
+  }
   function removeFrom(id) { const G = ST.S.legion, i = G.ids.indexOf(id); if (i < 0) return false; G.ids.splice(i, 1); delete G.pos[id]; if (G.slot) delete G.slot[id]; ST.save(); return true; }
   const legionsOf = (id) => ST.S.legions.map((G, i) => (G.ids.includes(id) ? i : -1)).filter((i) => i >= 0);
   function setBeh(scope, key, field, val) { const G = ST.S.legion, T = scope === "cls" ? G.behCls : G.behHero; T[key] = { ...(T[key] || {}), [field]: val }; ST.save(); }
@@ -65,5 +88,5 @@ Object.assign(SMF_S, (() => {
     const pos = LG().pos, other = Object.keys(pos).find((k) => k !== id && pos[k][0] === x && pos[k][1] === y);
     if (other) pos[other] = pos[id]; pos[id] = [x, y]; ST.save();
   }
-  return { ensureSlots, ringOf, canGrade, gradeAll, zodiacSort, gradeUp, addExp, toggleLegion, placeAt, removeFrom, swapOrder, legionsOf, setBeh, clearBehHero, ensurePos, moveHero };
+  return { ensureSlots, ringOf, canGrade, gradeAll, zodiacSort, autoLegion, gradeUp, addExp, toggleLegion, placeAt, removeFrom, swapOrder, legionsOf, setBeh, clearBehHero, ensurePos, moveHero };
 })());
