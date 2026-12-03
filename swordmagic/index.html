@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>소드앤매직판타지</title>
+<link rel="stylesheet" href="css/game.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#120e0a">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+</head>
+<body>
+<div id="app">
+  <header id="res"></header>
+  <main id="view"></main>
+  <nav id="tabs"></nav>
+</div>
+<div id="modal" class="hide"></div>
+<div id="toast"></div>
+<script>window.onerror = (m, s, l) => { const d = document.createElement("pre"); d.style.cssText = "position:fixed;left:0;right:0;bottom:0;background:#900;color:#fff;font-size:11px;z-index:99;margin:0;white-space:pre-wrap"; d.textContent = m + " @" + (s || "").split("/").pop() + ":" + l; document.body.appendChild(d); };</script>
+<script src="js/data/heroes_base.js"></script>
+<script src="js/data/heroes_saved.js"></script>
+<script src="js/data/hero_cost.js"></script>
+<script src="js/data/mon_cards.js"></script>
+<script src="js/engine/engine_bundle.js"></script>
+<script src="js/data/stages.js"></script>
+<script src="js/data/painted.js"></script>
+<script src="js/data/skills_text.js"></script>
+<script src="js/rules/base.js"></script>
+<script src="js/rules/domain.js"></script>
+<script src="js/rules/tavern.js"></script>
+<script src="js/rules/hunt.js"></script>
+<script src="js/rules/bonds.js"></script>
+<script src="js/rules/items.js"></script>
+<script src="js/state/save.js"></script>
+<script src="js/state/domain.js"></script>
+<script src="js/state/tavern.js"></script>
+<script src="js/state/exch.js"></script>
+<script src="js/state/hero.js"></script>
+<script src="js/state/items.js"></script>
+<script src="js/state/progress.js"></script>
+<script src="js/state/preset.js"></script>
+<script src="js/battle/run.js"></script>
+<script src="js/battle/reward.js"></script>
+<script src="js/battle/play.js"></script>
+<script src="js/ui/common.js"></script>
+<script src="js/ui/dnd.js"></script>
+<script src="js/ui/card/mini.js"></script>
+<script src="js/ui/card/front.js"></script>
+<script src="js/ui/card/back.js"></script>
+<script src="js/ui/screens/hero.js"></script>
+<script src="js/ui/screens/formation.js"></script>
+<script src="js/ui/screens/codex.js"></script>
+<script src="js/ui/screens/gear.js"></script>
+<script src="js/ui/screens/village.js"></script>
+<script src="js/ui/screens/pulls.js"></script>
+<script src="js/ui/screens/settings.js"></script>
+<script src="js/ui/screens/domain.js"></script>
+<script src="js/ui/screens/hunt.js"></script>
+<script src="js/ui/screens/app.js"></script>
+<script src="js/ui/back.js"></script>
+<script src="js/data/story.js"></script>
+<script src="js/ui/tutor.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
