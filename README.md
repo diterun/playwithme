@@ -22,6 +22,8 @@
 
 ▶ 바로 하기: **https://diterun.github.io/playwithme/swordmagic/**
 
+▶ 안드로이드 앱(APK, 인터넷 없이 실행): **https://diterun.github.io/playwithme/swordmagic_app/swordmagic.apk**
+
 > 예전 게임(estate_tycoon 등)과 에셋은 정리했습니다. 기록은 git 히스토리에 남아 있습니다.
 
 ## 🙏 감사의 말
